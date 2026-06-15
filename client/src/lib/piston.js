@@ -23,7 +23,7 @@ const LANGUAGE_VERSIONS = {
  * @return {Promise <{success:boolean, output:string, error?:string}>}
  */
 
-export async function executeCode(language, code) {
+export async function executeCode2(language, code) {
   try {
     const languageConfig = LANGUAGE_VERSIONS[language];
 
@@ -89,4 +89,68 @@ function getFileExtension(language) {
     java: "java",
   };
   return extensions[language] || "txt";
+}
+
+//Judge0 API Calls
+
+const JUDGE0_API = "https://ce.judge0.com";
+
+const LANGUAGE_IDS = {
+  javascript: 63,
+  python: 71,
+  java: 62,
+};
+
+export async function executeCode(language, code) {
+  try {
+    const languageId = LANGUAGE_IDS[language];
+
+    if (!languageId) {
+      return {
+        success: false,
+        error: `Unsupported language: ${language}`,
+      };
+    }
+
+    const response = await fetch(
+      `${JUDGE0_API}/submissions?base64_encoded=false&wait=true`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          source_code: code,
+          language_id: languageId,
+        }),
+      },
+    );
+
+    const data = await response.json();
+
+    if (data.stderr) {
+      return {
+        success: false,
+        output: data.stdout || "",
+        error: data.stderr,
+      };
+    }
+
+    if (data.compile_output) {
+      return {
+        success: false,
+        error: data.compile_output,
+      };
+    }
+
+    return {
+      success: true,
+      output: data.stdout || "No output",
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: error.message,
+    };
+  }
 }
