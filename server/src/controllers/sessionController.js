@@ -39,7 +39,7 @@ export const createSession = async (req, res) => {
     });
 
     await channel.create();
-    res.status(201).json({ message: "Session created successfully" });
+    res.status(201).json({ session });
   } catch (error) {
     console.error("Error found in create session controller: ", error.message);
     res.status(500).json("Internal server error");
@@ -50,6 +50,7 @@ export const getActiveSessions = async (req, res) => {
   try {
     const sessions = await Session.find({ status: "active" })
       .populate("host", "username profileImage email clerkId")
+      .populate("participant", "username profileImage email clerkId")
       .sort({ createdAt: -1 })
       .limit(20);
 

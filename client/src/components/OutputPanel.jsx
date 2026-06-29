@@ -1,6 +1,4 @@
 const OutputPanel = ({ output }) => {
-  console.log("Output  : ", output);
-
   return (
     <div className="h-full bg-base-100 flex flex-col">
       <div className="px-4 py-2 bg-base-200 border-b border-base-300 font-semibold text-sm">
