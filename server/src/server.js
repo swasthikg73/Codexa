@@ -26,7 +26,7 @@ app.use(clerkMiddleware()); // This adds auth field to the req object:  req.auth
 //Routes
 app.use("/api/inngest", serve({ client: inngest, functions }));
 app.use("/api/chat", chatRouter);
-app.use("/api/session", sessionRouter);
+app.use("/api/sessions", sessionRouter);
 
 app.get("/health", (req, res) => {
   res.status(200).json({

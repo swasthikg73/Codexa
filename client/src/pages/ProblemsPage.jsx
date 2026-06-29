@@ -4,6 +4,7 @@ import { PROBLEMS } from "../data/problems.js";
 import { Link } from "react-router";
 import { ChevronRightIcon, Code2Icon } from "lucide-react";
 import { getDifficultyBadgeClass } from "../lib/utils.js";
+import { useActiveSessions } from "../hooks/useSessions.js";
 
 function ProblemsPage() {
   const problems = Object.values(PROBLEMS);
@@ -19,6 +20,10 @@ function ProblemsPage() {
   const HardProblemsCount = problems.filter(
     (problem) => problem.difficulty.toLocaleLowerCase() === "hard",
   ).length;
+
+  const { data: activeSessions, isLoading, error } = useActiveSessions();
+
+  console.log("active Sessions : ", activeSessions);
 
   return (
     <div className="min-h-screen bg-base-200">
