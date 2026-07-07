@@ -17,8 +17,11 @@ const CodeEditorPanel = ({
       border-t border-base-300">
         <div className="flex items-center gap-3">
           <img
-            src={LANGUAGE_CONFIG[selectedLanguage].icon}
-            alt={LANGUAGE_CONFIG[selectedLanguage].name}
+            src={
+              LANGUAGE_CONFIG[selectedLanguage]?.icon ||
+              LANGUAGE_CONFIG["javascript"]
+            }
+            alt={LANGUAGE_CONFIG[selectedLanguage]?.name}
             className="size-6"
           />
 
@@ -55,7 +58,7 @@ const CodeEditorPanel = ({
       <div className="flex-1">
         <Editor
           height={"100%"}
-          language={LANGUAGE_CONFIG[selectedLanguage].monacoLang}
+          language={LANGUAGE_CONFIG[selectedLanguage]?.monacoLang}
           value={code}
           onChange={onCodeChange}
           theme="vs-dark"
