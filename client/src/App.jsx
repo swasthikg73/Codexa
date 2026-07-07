@@ -8,6 +8,7 @@ import ProblemsPage from "./pages/ProblemsPage";
 import { Toaster } from "react-hot-toast";
 import DashboardPage from "./pages/DashboardPage";
 import ProblemDetails from "./pages/ProblemDetails";
+import SessionPage from "./pages/SessionPage";
 
 function App() {
   const { isSignedIn, isLoaded } = useUser();
@@ -37,6 +38,11 @@ function App() {
         <Route
           path="/problem/:id"
           element={isSignedIn ? <ProblemDetails /> : <Navigate to="/" />}
+        />
+
+        <Route
+          path="/session/:id"
+          element={isSignedIn ? <SessionPage /> : <Navigate to="/" />}
         />
       </Routes>
       <Toaster position="top-center" toastOptions={{ duration: 3000 }} />

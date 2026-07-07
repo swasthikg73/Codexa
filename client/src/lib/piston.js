@@ -1,7 +1,3 @@
-// Piston API is a service for code execution
-
-const PISTON_API = "https://emkc.org/api/v2/piston";
-
 const LANGUAGE_VERSIONS = {
   javascript: {
     language: "javascript",
@@ -92,7 +88,6 @@ function getFileExtension(language) {
 }
 
 //Judge0 API Calls
-
 const JUDGE0_API = "https://ce.judge0.com";
 
 const LANGUAGE_IDS = {

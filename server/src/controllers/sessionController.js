@@ -89,9 +89,9 @@ export const getMyRecentSessions = async (req, res) => {
 export const getSessionById = async (req, res) => {
   try {
     const sessionId = req.params.id;
-
-    if (!sessionId)
+    if (!sessionId || sessionId === "undefined") {
       return res.status(400).json({ message: "Session Id is required" });
+    }
 
     const session = await Session.findById(sessionId)
       .populate("host", "username email profileImage clerkId")
@@ -99,13 +99,13 @@ export const getSessionById = async (req, res) => {
 
     if (!session) return res.status(404).json({ message: "Session not found" });
 
-    res.json(200).json({ session });
+    return res.status(200).json({ session });
   } catch (error) {
     console.error(
       "Error found in get getSessionById controller: ",
       error.message,
     );
-    res.status(500).json("Internal server error");
+    return res.status(500).json("Internal server error");
   }
 };
 
