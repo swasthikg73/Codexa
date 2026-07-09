@@ -2,16 +2,16 @@ import { StreamVideoClient } from "@stream-io/video-react-sdk";
 
 const apiKey = import.meta.env.VITE_STREAM_API_KEY;
 
-let client = "";
+let client = null;
 
 //Initializing client for video Call
-export const initializeStreamClient = (user, token) => {
+export const initializeStreamClient = async (user, token) => {
   // if the user is alreasy present isted of creating again return it
   if (client && client?.user?.id === user.id) {
     return client;
   }
 
-  if(client) {
+  if (client) {
     await disconnectStreamClient();
   }
   if (!apiKey) throw new Error("Stream ApiKey is not provided");

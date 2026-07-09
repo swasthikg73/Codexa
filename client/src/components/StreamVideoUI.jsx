@@ -43,7 +43,7 @@ const VideocallUI = ({ chatClient, channel }) => {
         {/* Participant count badge and chat Toggle */}
         <div className="flex items-center justify-between gap-2 bg-base-100 p-3 rounded-lg shadow">
           <div className="flex items-center gap-2">
-            <UsersIcon className="w5 h-5 text-primary" />
+            <UsersIcon className="w-5 h-5 text-primary" />
             <span className="font-semibold">
               {participantCount}{" "}
               {participantCount == 1 ? "participant" : "participants"}
@@ -85,7 +85,7 @@ const VideocallUI = ({ chatClient, channel }) => {
                 <h3 className="font-semibold text-white">Session Chat</h3>
 
                 <button
-                  onClick={() => setIsChatOpen(setIsChatOpen(false))}
+                  onClick={() => setIsChatOpen(false)}
                   className="text-gray-400 hover:text-white transition-colors"
                   title="Close chat">
                   <XIcon className="size-5" />

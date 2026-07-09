@@ -37,8 +37,8 @@ function useStreamClient(session, loadingSession, isHost, isParticipant) {
         setCall(videoCall);
 
         const apiKey = import.meta.env.VITE_STREAM_API_KEY;
-        const chatClientInstance = StreamChat.getInstance(apiKey);
-        await chatClientInstance.connectUser(
+        chatCallInstance = StreamChat.getInstance(apiKey);
+        await chatCallInstance.connectUser(
           {
             id: userId,
             name: username,
@@ -47,8 +47,8 @@ function useStreamClient(session, loadingSession, isHost, isParticipant) {
           token,
         );
 
-        setChatClient(chatClientInstance);
-        const chatChannel = chatClientInstance.channel(
+        setChatClient(chatCallInstance);
+        const chatChannel = chatCallInstance.channel(
           "messaging",
           session.callId,
         );
