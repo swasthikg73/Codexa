@@ -11,9 +11,12 @@ import Navbar from "../components/Navbar";
 import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels";
 import { PROBLEMS } from "../data/problems";
 import { getDifficultyBadgeClass } from "../lib/utils.js";
-import { Loader2Icon, LogOutIcon } from "lucide-react";
+import { Loader2Icon, LogOutIcon, PhoneOffIcon } from "lucide-react";
 import CodeEditorPanel from "../components/CodeEditor.jsx";
 import OutputPanel from "../components/OutputPanel.jsx";
+import useStreamClient from "../hooks/useStreamClient.js";
+import { StreamCall, StreamVideo } from "@stream-io/video-react-sdk";
+import VideocallUI from "../components/StreamVideoUI.jsx";
 
 const SessionPage = () => {
   const navigate = useNavigate();
@@ -35,6 +38,10 @@ const SessionPage = () => {
 
   const isHost = session?.host?.clerkId === user?.id;
   const isParticipant = session?.participant?.clerkId === user?.id;
+
+  //Code for Stream client
+  const { streamClient, call, chatClient, channel, isInitializingCall } =
+    useStreamClient(session, loadingSession, isHost, isParticipant);
 
   //find the problem data based on session problem title
   const problemData = session?.problem
@@ -281,7 +288,36 @@ const SessionPage = () => {
 
           {/* RIGHT PANEL - VIDEO CALL & CHAT */}
           <Panel defaultSize={50} minSize={30}>
-            VIDEO CALLING PANEL
+            <div className="h-full bg-base-200 p-4 overflow-auto">
+              {isInitializingCall ? (
+                <div className="h-full flex flex-col items-center justify-center">
+                  <Loader2Icon className="w-6 h-6 mx-auto animate-spin text-green-500 mb-4" />
+                  <p className="text-lg">Connecting to video call.....</p>
+                </div>
+              ) : !streamClient || !call ? (
+                <div className="h-full flex items-center justify-center">
+                  <div className="card bg-base-100 shadow-xl max-w-md">
+                    <div className="card-body items-center text-center">
+                      <div className="h-24 w-24 bg-error/10 rounded-full flex items-center justify-center mb-4">
+                        <PhoneOffIcon className="w-12 h-12 text-error" />
+                      </div>
+                      <h2 className="card-title text-2xl">Connection Failed</h2>
+                      <p className="text-base-content/70">
+                        Unable to connect to the video Call
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="h-full">
+                  <StreamVideo client={streamClient}>
+                    <StreamCall call={call}>
+                      <VideocallUI chatClient={chatClient} channel={channel} />
+                    </StreamCall>
+                  </StreamVideo>
+                </div>
+              )}
+            </div>
           </Panel>
         </PanelGroup>
       </div>
