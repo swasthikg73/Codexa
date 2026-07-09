@@ -1,7 +1,3 @@
-[👉 App URL - codexa-1epj.onrender.com 👈](codexa-1epj.onrender.com)
-
-
-
 <h1 align="center">✨ Full-Stack Interview Platform ✨</h1>
 
 ![Demo App](/client/public/screenshot-for-readme.png)
