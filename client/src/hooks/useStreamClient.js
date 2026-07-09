@@ -13,7 +13,7 @@ function useStreamClient(session, loadingSession, isHost, isParticipant) {
 
   useEffect(() => {
     let videoCall = null;
-    let chatCallInstance = null;
+    let chatClientInstance = null;
 
     const initCall = async () => {
       if (!session) return;
@@ -23,7 +23,7 @@ function useStreamClient(session, loadingSession, isHost, isParticipant) {
       try {
         const { token, userId, username, profileImage } =
           await sessionApi.getStreamToken();
-        const client = initializeStreamClient(
+        const client = await initializeStreamClient(
           {
             id: userId,
             name: username,
@@ -31,14 +31,16 @@ function useStreamClient(session, loadingSession, isHost, isParticipant) {
           },
           token,
         );
+        console.log("client : ", client);
+
         setStreamClient(client);
         videoCall = client.call("default", session.callId);
         await videoCall.join({ create: true });
         setCall(videoCall);
 
         const apiKey = import.meta.env.VITE_STREAM_API_KEY;
-        chatCallInstance = StreamChat.getInstance(apiKey);
-        await chatCallInstance.connectUser(
+        chatClientInstance = StreamChat.getInstance(apiKey);
+        await chatClientInstance.connectUser(
           {
             id: userId,
             name: username,
@@ -47,8 +49,8 @@ function useStreamClient(session, loadingSession, isHost, isParticipant) {
           token,
         );
 
-        setChatClient(chatCallInstance);
-        const chatChannel = chatCallInstance.channel(
+        setChatClient(chatClientInstance);
+        const chatChannel = chatClientInstance.channel(
           "messaging",
           session.callId,
         );
